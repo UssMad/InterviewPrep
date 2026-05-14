@@ -1,3 +1,98 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+    html {
+        font-family: 'Geist', sans-serif;
+    }
+}
+
+@layer components {
+    /* AI gradient border effect */
+    .ai-border {
+        position: relative;
+    }
+    .ai-border::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 1px;
+        background: linear-gradient(to right, #6750a4, #cdc0e9);
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+    }
+
+    /* Card hover lift */
+    .card-hover {
+        transition: all 0.2s ease-in-out;
+    }
+    .card-hover:hover {
+        border-color: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+    }
+
+    /* AI gradient border box (for question cards) */
+    .ai-gradient-border {
+        position: relative;
+        background: linear-gradient(to right, #cfbcff, #e7c365);
+        padding: 1px;
+        border-radius: 0.75rem;
+    }
+    .ai-gradient-inner {
+        background: #211f24;
+        border-radius: calc(0.75rem - 1px);
+        height: 100%;
+    }
+
+    /* Scrollbar styling for dark theme */
+    .dark-scrollbar::-webkit-scrollbar {
+        width: 6px;
+    }
+    .dark-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    .dark-scrollbar::-webkit-scrollbar-thumb {
+        background: #494551;
+        border-radius: 3px;
+    }
+    .dark-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: #948e9c;
+    }
+
+    /* Homepage Utilities */
+    .mesh-gradient {
+        background-color: #141218;
+        background-image: 
+            radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+            radial-gradient(at 50% 0%, hsla(225,39%,30%,0.2) 0, transparent 50%), 
+            radial-gradient(at 100% 0%, hsla(339,49%,30%,0.2) 0, transparent 50%);
+    }
+
+    .glass-card {
+        background: rgba(43, 41, 47, 0.4);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .grid-pattern {
+        background-image: linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+                          linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+        background-size: 40px 40px;
+    }
+}
+
+@layer utilities {
+    /* AI pulse animation */
+    @keyframes subtle-pulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.7; transform: scale(0.98); }
+    }
+    .animate-ai-pulse {
+        animation: subtle-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+}
