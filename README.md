@@ -4,10 +4,17 @@
 
 Built for the modern developer, it combines structured note-taking with AI-powered question generation to transform scattered knowledge into a coherent preparation roadmap.
 
+## Dashboard
+<img width="1900" height="829" alt="image" src="https://github.com/user-attachments/assets/88e33bc4-2e0c-42af-a265-3997a0bcef4e" />
 
+## Domains
+<img width="1902" height="818" alt="image" src="https://github.com/user-attachments/assets/efb315f2-c423-4aea-827d-2f445fff77d6" />
 
+## Concept
+<img width="1896" height="822" alt="image" src="https://github.com/user-attachments/assets/18300baa-3c64-46ce-8729-4b939dccf94e" />
 
-
+## Archives
+<img width="1908" height="822" alt="image" src="https://github.com/user-attachments/assets/90ea4b86-cc76-443a-aa5d-5507f1b3df44" />
 
 ---
 
