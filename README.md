@@ -1,58 +1,115 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🚀 InterviewPrep
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**InterviewPrep** is a premium Laravel-based technical preparation system designed to help developers structure, track, and master their technical knowledge before high-stakes job interviews.
 
-## About Laravel
+Built for the modern developer, it combines structured note-taking with AI-powered question generation to transform scattered knowledge into a coherent preparation roadmap.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
-## Learning Laravel
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## ✨ Key Features
 
-## Agentic Development
+### 📂 Domain-Based Organization
+Organize your technical knowledge by core domains (Laravel, MySQL, REST API, OOP, System Design, etc.). Each domain acts as a container for specific concepts.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### 🧠 Concept Mastery Tracking
+- **Detailed Notes**: Write personal explanations for each concept to reinforce learning.
+- **Difficulty Levels**: Categorize concepts by seniority (Junior, Mid, Senior).
+- **Status Management**: Track your progress with statuses: *À revoir* (To Review), *En cours* (In Progress), and *Maîtrisé* (Mastered).
+- **Soft Deletes**: Safely archive concepts and restore them later via the Archive management system.
 
-```bash
-composer require laravel/boost --dev
+### 🤖 AI-Powered Question Generation
+Leverage the power of the **Groq API** (Llama 3.3) to generate realistic interview questions based on your personal notes. 
+- Get 5 tailored questions for any concept with one click.
+- Integrated seamlessly via Laravel's Http facade with graceful error handling.
 
-php artisan boost:install
+---
+*** User&Password: [playza@test.com] / 12345678 ***
+
+### 📊 Intelligence Dashboard
+Get a high-level overview of your preparation progress with a glassmorphic dashboard visualizing your mastery across different domains.
+
+---
+
+## 🛠️ Tech Stack
+
+- **Framework**: [Laravel 13](https://laravel.com)
+- **Language**: PHP 8.3
+- **Database**: MySQL
+- **Frontend**: Blade + Tailwind CSS (Custom "Deep Dark" Glassmorphism design)
+- **AI Integration**: [Groq API](https://groq.com)
+- **Fonts**: Geist & JetBrains Mono
+- **Icons**: Material Symbols Outlined
+
+---
+
+## 📐 Project Architecture
+
+The application follows a strict hierarchical structure to ensure data isolation and logical organization:
+
+```mermaid
+graph TD
+    User -->|has many| Domain
+    Domain -->|has many| Concept
+    Concept -->|has many| GeneratedQuestion
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+- **User**: Authentication and personal data isolation.
+- **Domain**: High-level categories (e.g., "Laravel Backend").
+- **Concept**: Specific topics within a domain (e.g., "Service Container").
+- **GeneratedQuestion**: AI-generated technical questions linked to a concept.
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 🚀 Installation
 
-## Code of Conduct
+### 1. Clone the repository
+```bash
+git clone https://github.com/UssMad/InterviewPrep.git
+cd InterviewPrep
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 2. Install dependencies
+```bash
+composer install
+npm install && npm run dev
+```
 
-## Security Vulnerabilities
+### 3. Environment Configuration
+Copy the example environment file and configure your database and API keys:
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+**Required .env keys:**
+```env
+DB_CONNECTION=mysql
+DB_DATABASE=interview_prep
+GROQ_API_KEY=your_groq_api_key_here
+```
 
-## License
+### 4. Database Setup
+```bash
+php artisan migrate --seed
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## 🎨 UI/UX Philosophy
+
+InterviewPrep features a **"Deep Dark"** aesthetic inspired by modern SaaS dashboards:
+- **Glassmorphism**: Translucent cards with backdrop blur.
+- **AI Accents**: Subtle gradients (#6750a4 to #cdc0e9) for AI-generated content.
+- **Micro-animations**: Subtle hover effects and pulse animations for interactive elements.
+- **Responsive**: Fully optimized for mobile and desktop workflows.
+
+---
+
+## 📜 License
+
+This project is open-sourced software licensed under the [MIT license](LICENSE).
